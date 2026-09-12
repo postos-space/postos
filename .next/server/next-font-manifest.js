@@ -1,0 +1,1 @@
+self.__NEXT_FONT_MANIFEST="{\"pages\":{},\"app\":{\"/Users/kkrismo/Desktop/postos/app/layout\":[\"static/media/9d5a263311222317-s.p.woff2\",\"static/media/ef0360dcf38d5c82-s.p.woff2\",\"static/media/e4af272ccee01ff0-s.p.woff2\",\"static/media/558ca1a6aa3cb55e-s.p.woff2\"]},\"appUsingSizeAdjust\":true,\"pagesUsingSizeAdjust\":false}"

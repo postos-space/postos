@@ -1,0 +1,431 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Surfaces — warm off-white paper, flat. */
+    --paper: 251 250 248;
+    --raised: 255 255 255;
+    --sunken: 245 243 240;
+    --overlay: 255 255 255;
+
+    /* Ink */
+    --ink: 15 16 21;
+    --ink-2: 82 85 97;
+    --ink-3: 132 136 149;
+
+    /* Hairlines */
+    --line: 16 18 32;
+    --line-a: 0.09;
+
+    /* One accent. Used for state, focus and emphasis — nothing else. */
+    --accent: 88 71 245;
+    --accent-soft: 238 236 255;
+    --accent-ink: 255 255 255;
+
+    /* Semantic */
+    --ok: 22 145 96;
+    --warn: 176 106 12;
+
+    --shadow: 22 20 45;
+
+    /* Bands. Full-bleed colour blocks separated by waves. */
+    --band-violet: 165 141 246;
+    --band-cream: 244 240 233;
+    --band-dark: 26 24 30;
+    --on-violet: 23 22 26;
+    --on-dark: 250 248 244;
+
+    /* Chunky edge + hard shadow (the neo-brutalist layer). */
+    --edge: 23 22 26;
+    --edge-a: 1;
+    --peach: 245 201 160;
+    --mint: 168 220 180;
+
+    /* the closing landscape */
+    --sky-1: 255 250 246;
+    --sky-2: 240 233 255;
+    --sky-3: 255 228 240;
+    --sun: 255 238 216;
+    --land-1: 216 208 252;
+    --land-2: 191 180 246;
+    --land-3: 152 139 228;
+    --land-4: 104 92 196;
+  }
+
+  .dark {
+    --paper: 10 10 13;
+    --raised: 20 20 25;
+    --sunken: 6 6 9;
+    --overlay: 26 26 33;
+
+    --ink: 243 243 246;
+    --ink-2: 165 168 180;
+    --ink-3: 112 116 129;
+
+    --line: 210 214 235;
+    --line-a: 0.13;
+
+    --accent: 141 128 255;
+    --accent-soft: 32 29 64;
+    --accent-ink: 12 12 18;
+
+    --ok: 52 189 130;
+    --warn: 226 152 40;
+
+    --shadow: 0 0 0;
+
+    --band-violet: 82 62 158;
+    --band-cream: 16 15 19;
+    --band-dark: 8 8 11;
+    --on-violet: 250 248 255;
+    --on-dark: 250 248 244;
+
+    --edge: 250 248 255;
+    --edge-a: 0.22;
+    --peach: 214 160 112;
+    --mint: 118 178 136;
+
+    --sky-1: 10 10 13;
+    --sky-2: 32 24 60;
+    --sky-3: 58 28 66;
+    --sun: 122 96 190;
+    --land-1: 46 38 84;
+    --land-2: 34 28 64;
+    --land-3: 23 19 45;
+    --land-4: 13 11 27;
+  }
+
+  * {
+    border-color: rgb(var(--line) / var(--line-a));
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  /* Lenis owns the scroll position once it boots; native smooth scrolling would
+     fight it, so it is switched off while Lenis is live. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  html.lenis {
+    scroll-behavior: auto !important;
+  }
+  html.lenis-stopped {
+    overflow: hidden;
+  }
+  .lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  body {
+    background: rgb(var(--paper));
+    color: rgb(var(--ink));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11" 1;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.18);
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--ink) / 0.16);
+    border: 3px solid transparent;
+    border-radius: 99px;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--ink) / 0.3);
+    background-clip: content-box;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* ---------------- type ---------------- */
+  .display {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+
+  /* Section headlines: same face, a touch lighter. */
+  .display-md {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+    font-weight: 750;
+    letter-spacing: -0.028em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(var(--ink-3));
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------------- surfaces ---------------- */
+  .card {
+    background: rgb(var(--raised));
+    border: 1px solid rgb(var(--line) / var(--line-a));
+    border-radius: 14px;
+  }
+
+  /* The chunky treatment: a real edge and a hard offset shadow. Used on the
+     surfaces that are meant to feel like objects. */
+  .slab {
+    background: rgb(var(--raised));
+    border: 2px solid rgb(var(--edge) / var(--edge-a));
+    border-radius: 20px;
+    box-shadow: 5px 5px 0 0 rgb(var(--edge) / var(--edge-a));
+  }
+  .slab-sm {
+    border-radius: 16px;
+    box-shadow: 3px 3px 0 0 rgb(var(--edge) / var(--edge-a));
+    border-width: 2px;
+  }
+  .slab-lift {
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .slab-lift:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 0 rgb(var(--edge) / var(--edge-a));
+  }
+
+  /* Badge above every section headline. */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 2px solid rgb(var(--edge) / var(--edge-a));
+    border-radius: 9999px;
+    background: rgb(var(--raised));
+    padding: 0.35rem 0.85rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  /* The product windows. Crisp, flat, one soft shadow. */
+  .window {
+    background: rgb(var(--raised));
+    border: 2px solid rgb(var(--edge) / var(--edge-a));
+    border-radius: 20px;
+    box-shadow: 6px 6px 0 0 rgb(var(--edge) / var(--edge-a));
+  }
+
+  .inset {
+    background: rgb(var(--sunken));
+    border: 1px solid rgb(var(--line) / calc(var(--line-a) * 0.7));
+  }
+
+  .blur-bar {
+    background: rgb(var(--overlay) / 0.78);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+  }
+
+  /* ---------------- buttons ---------------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 10px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.011em;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.16s ease,
+      box-shadow 0.2s ease;
+  }
+  .btn:active {
+    transform: translateY(0.5px) scale(0.995);
+  }
+
+  .btn-lg {
+    padding: 0.78rem 1.15rem;
+  }
+  .btn-md {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.875rem;
+  }
+
+  .btn-primary {
+    background: rgb(var(--peach));
+    color: #17161a;
+    border: 2px solid rgb(var(--edge) / var(--edge-a));
+    box-shadow: 3px 3px 0 0 rgb(var(--edge) / var(--edge-a));
+  }
+  .btn-primary:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 0 rgb(var(--edge) / var(--edge-a));
+  }
+  .btn-primary:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 0 rgb(var(--edge) / var(--edge-a));
+  }
+
+  .btn-accent {
+    background: rgb(var(--accent));
+    color: rgb(var(--accent-ink));
+  }
+  .btn-accent:hover {
+    background: rgb(var(--accent) / 0.88);
+    box-shadow: 0 6px 18px -6px rgb(var(--accent) / 0.5);
+  }
+
+  .btn-outline {
+    border: 2px solid rgb(var(--edge) / var(--edge-a));
+    color: rgb(var(--ink));
+    background: rgb(var(--raised));
+    box-shadow: 3px 3px 0 0 rgb(var(--edge) / var(--edge-a));
+  }
+  .btn-outline:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 0 rgb(var(--edge) / var(--edge-a));
+  }
+  .btn-outline:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 0 rgb(var(--edge) / var(--edge-a));
+  }
+
+  .btn-quiet {
+    color: rgb(var(--ink-2));
+  }
+  .btn-quiet:hover {
+    color: rgb(var(--ink));
+    background: rgb(var(--ink) / 0.045);
+  }
+
+  /* ---------------- focus ---------------- */
+  .focusable {
+    outline: none;
+  }
+  .focusable:focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  /* ---------------- misc ---------------- */
+  /* X, TikTok and Threads are near-black brands — they vanish on a dark page,
+     so their chip lifts to a visible neutral in dark mode. */
+  .chip-mono {
+    background: #111318;
+    color: #fff;
+  }
+  .dark .chip-mono {
+    background: #33363f;
+    color: #fff;
+  }
+
+  /* Used only in the closing scene, where a gradient earns its place. */
+  .gradient-ink {
+    background-image: linear-gradient(
+      100deg,
+      #4c7df6 0%,
+      #6b4bf5 42%,
+      #e85cb0 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.3;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  .hairline-b {
+    border-bottom: 1px solid rgb(var(--line) / var(--line-a));
+  }
+  .hand {
+    font-family: var(--font-hand), cursive;
+    color: rgb(var(--ink-3));
+    line-height: 1.2;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgb(var(--line) / 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--line) / 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+@layer utilities {
+  .fade-edges-x {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+  }
+  .no-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-bar {
+    scrollbar-width: none;
+  }
+
+  /* Reveal targets start hidden only when JS will animate them. */
+  .js .reveal {
+    opacity: 0;
+  }
+}
