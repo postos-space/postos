@@ -1,12 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import posthog from "posthog-js";
 import { DESKTOP, gsap, useGsap } from "@/lib/gsap";
 import { SectionHead, Pill, Note, Shell } from "@/components/ui/primitives";
 import { Icon, PlatformChip } from "@/components/ui/icons";
 import { AppWindow, ViewHeader } from "@/components/app/ui";
 import { CALENDAR, CAMPAIGN, weekOf, type CalEntry } from "@/lib/campaign";
 import { cn } from "@/lib/utils";
+import { isPostHogEnabled } from "@/components/PostHogProvider";
 
 const OFFSET = 3; // 1 Oct 2025 is a Wednesday
 const DAYS = 31;
@@ -126,7 +128,13 @@ export function Plan() {
       const d = dragRef.current;
       if (!d) return endDrag();
       const day = dayUnder(ev.clientX, ev.clientY);
-      if (day) setMoves((m) => ({ ...m, [d.id]: day }));
+      const currentDay = moves[d.id] ?? Number(d.id.split("-")[0]);
+      if (day && day !== currentDay) {
+        setMoves((m) => ({ ...m, [d.id]: day }));
+        if (isPostHogEnabled) {
+          posthog.capture("calendar_post_rescheduled", { target_day: day });
+        }
+      }
       endDrag();
     };
 
@@ -146,7 +154,7 @@ export function Plan() {
       window.removeEventListener("blur", endDrag);
       window.removeEventListener("keydown", key);
     };
-  }, [dragging, endDrag]);
+  }, [dragging, endDrag, moves]);
 
   // never leave a ghost behind if the section unmounts mid-drag
   useEffect(() => endDrag, [endDrag]);

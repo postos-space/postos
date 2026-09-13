@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import posthog from "posthog-js";
 import { gsap, useGsap } from "@/lib/gsap";
 import { Shell } from "@/components/ui/primitives";
 import { Band, Wave } from "@/components/ui/band";
@@ -8,6 +9,7 @@ import { Icon, PLATFORM_ORDER, PlatformChip } from "@/components/ui/icons";
 import { Dashboard, type DemoState } from "@/components/app/dashboard";
 import { CAMPAIGN } from "@/lib/campaign";
 import { useWorkflow } from "@/lib/workflow";
+import { isPostHogEnabled } from "@/components/PostHogProvider";
 
 const PROMPT =
   "Launch our new AI feature next Monday. Create the campaign, write the content, and schedule it everywhere.";
@@ -114,6 +116,28 @@ export function Hero() {
     return clearTimers;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const selectCampaignTemplate = (template: string) => {
+    setSuggestion(template);
+    if (isPostHogEnabled) {
+      posthog.capture("campaign_template_selected", { template });
+    }
+    run(PROMPTS[template] ?? PROMPT);
+  };
+
+  const requestCampaignGeneration = () => {
+    if (isPostHogEnabled) {
+      posthog.capture("campaign_generation_requested", { template: suggestion });
+    }
+    run(PROMPTS[suggestion] ?? PROMPT);
+  };
+
+  const replayCampaignDemo = () => {
+    if (isPostHogEnabled) {
+      posthog.capture("campaign_demo_replayed", { template: suggestion });
+    }
+    run(PROMPTS[suggestion] ?? PROMPT);
+  };
 
   const scope = useGsap(({ scope }) => {
     const io = new IntersectionObserver(
@@ -292,17 +316,14 @@ export function Hero() {
               prompt={prompt}
               typing={typing}
               suggestion={suggestion}
-              onSuggestion={(s) => {
-                setSuggestion(s);
-                run(PROMPTS[s] ?? PROMPT);
-              }}
-              onGenerate={() => run(PROMPTS[suggestion] ?? PROMPT)}
+              onSuggestion={selectCampaignTemplate}
+              onGenerate={requestCampaignGeneration}
             />
 
             <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
-                onClick={() => run(PROMPTS[suggestion] ?? PROMPT)}
+                onClick={replayCampaignDemo}
                 className="focusable slab-sm inline-flex items-center gap-1.5 border-2 border-edge/[0.9] bg-raised px-3 py-1.5 text-[12px] font-semibold text-ink"
               >
                 <Icon name="replay" className="h-3.5 w-3.5" />

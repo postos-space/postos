@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import posthog from "posthog-js";
 import { gsap, useGsap } from "@/lib/gsap";
 import { Chapter } from "@/components/ui/chapter";
 import { SectionHead, Pill } from "@/components/ui/primitives";
@@ -8,6 +9,7 @@ import { Icon, PLATFORMS, PlatformChip } from "@/components/ui/icons";
 import { Media } from "@/components/app/ui";
 import { CAMPAIGN, POSTS } from "@/lib/campaign";
 import { cn } from "@/lib/utils";
+import { isPostHogEnabled } from "@/components/PostHogProvider";
 
 /** The four things that actually differ between channels. */
 const CHANGES = [
@@ -62,6 +64,16 @@ export function Adapt() {
       { scale: 1, opacity: 1, duration: 0.55, ease: "power2.out" },
     );
   }, [i]);
+
+  const selectPlatformPreview = (index: number) => {
+    setI(index);
+    setPinned(true);
+    if (isPostHogEnabled) {
+      posthog.capture("platform_preview_selected", {
+        platform: POSTS[index].platform,
+      });
+    }
+  };
 
   const p = POSTS[i];
 
@@ -132,10 +144,7 @@ export function Adapt() {
                     <button
                       key={x.id}
                       type="button"
-                      onClick={() => {
-                        setI(idx);
-                        setPinned(true);
-                      }}
+                      onClick={() => selectPlatformPreview(idx)}
                       aria-pressed={on}
                       className={cn(
                         "focusable flex shrink-0 items-center gap-2 rounded-full px-2.5 py-1.5 text-[12.5px] font-bold transition-colors",
@@ -265,10 +274,7 @@ export function Adapt() {
                   key={x.id}
                   type="button"
                   aria-label={PLATFORMS[x.platform].label}
-                  onClick={() => {
-                    setI(idx);
-                    setPinned(true);
-                  }}
+                  onClick={() => selectPlatformPreview(idx)}
                   className={cn(
                     "focusable h-1.5 rounded-full transition-all",
                     idx === i ? "w-8 bg-accent" : "w-3.5 bg-ink/15 hover:bg-ink/30",

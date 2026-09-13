@@ -1,9 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import posthog from "posthog-js";
 import { gsap, revealIn, useGsap } from "@/lib/gsap";
 import { Shell, Pill, Note } from "@/components/ui/primitives";
 import { Icon, PLATFORM_ORDER, PlatformChip } from "@/components/ui/icons";
+import { isPostHogEnabled } from "@/components/PostHogProvider";
+import { useBookingModal } from "@/lib/booking";
 
 const DEMO_POINTS = [
   "A 20-minute walkthrough on your own brand",
@@ -13,6 +16,16 @@ const DEMO_POINTS = [
 
 export function Cta() {
   const sceneRef = useRef<HTMLDivElement>(null);
+  const [email, setEmail] = useState("");
+  const { openBookingModal } = useBookingModal();
+
+  const submitDemoBooking = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (isPostHogEnabled) {
+      posthog.capture("demo_booking_submitted", { email });
+    }
+    openBookingModal(email);
+  };
 
   const scope = useGsap(({ scope }) => {
     revealIn(scope);
@@ -176,7 +189,7 @@ export function Cta() {
 
               <form
                 className="mt-5 flex flex-col gap-2"
-                onSubmit={(e) => e.preventDefault()}
+                onSubmit={submitDemoBooking}
               >
                 <label className="sr-only" htmlFor="work-email">
                   Work email
@@ -184,8 +197,9 @@ export function Cta() {
                 <input
                   id="work-email"
                   type="email"
-                  required
-                  placeholder="you@company.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@company.com (optional)"
                   className="focusable w-full rounded-[10px] border border-line/14 bg-raised px-3 py-2.5 text-[14px] text-ink placeholder:text-ink-3"
                 />
                 <button
