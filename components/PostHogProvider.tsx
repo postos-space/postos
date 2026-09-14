@@ -14,8 +14,8 @@ const missingPostHogVariable = !posthogKey
 
 if (!posthogKey || !posthogHost) {
   if (process.env.NODE_ENV === "development") {
-    throw new Error(
-      `${missingPostHogVariable} variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once ${missingPostHogVariable} is configured`
+    console.warn(
+      `${missingPostHogVariable} variable required by PostHog; events remain disabled until it is configured`,
     );
   }
 } else {
