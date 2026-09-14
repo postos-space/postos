@@ -1,0 +1,48 @@
+name: AI PR Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths-ignore:
+      - ".next/**"
+      - "**/*.tsbuildinfo"
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+
+concurrency:
+  group: ai-pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ai-review:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v4
+
+      - name: Validate required secrets
+        run: |
+          if [ -z "${{ secrets.OPENAI_API_KEY }}" ]; then
+            echo "OPENAI_API_KEY is not configured. Add it in repository secrets to enable AI review." >&2
+            exit 1
+          fi
+
+      - name: Run AI code review
+        uses: villesau/ai-codereviewer@main
+        with:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_API_MODEL: gpt-4o-mini
+          exclude: "**/*.md, **/*.json, **/*.lock, package-lock.json, .next/**, public/**"
+
+      - name: Add workflow summary
+        if: always()
+        run: |
+          echo "### AI PR review" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Triggered for pull_request opened/synchronize/reopened events." >> "$GITHUB_STEP_SUMMARY"
+          echo "- Draft pull requests are skipped." >> "$GITHUB_STEP_SUMMARY"
+          echo "- Status for this run is available in the check run for this workflow." >> "$GITHUB_STEP_SUMMARY"
