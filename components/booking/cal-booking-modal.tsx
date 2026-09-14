@@ -144,6 +144,7 @@ export function CalBookingModal() {
     const win = window as unknown as {
       lenis?: { stop: () => void; start: () => void };
     };
+    let focusTimeout: ReturnType<typeof setTimeout> | undefined;
 
     if (isOpen) {
       previousActiveElement.current = document.activeElement as HTMLElement | null;
@@ -152,7 +153,7 @@ export function CalBookingModal() {
       document.body.style.overflow = "hidden";
       document.documentElement.classList.add("lenis-stopped");
 
-      setTimeout(() => {
+      focusTimeout = setTimeout(() => {
         closeBtnRef.current?.focus();
       }, 50);
     } else {
@@ -166,6 +167,9 @@ export function CalBookingModal() {
     }
 
     return () => {
+      if (focusTimeout) {
+        clearTimeout(focusTimeout);
+      }
       win.lenis?.start();
       document.body.style.overflow = "";
       document.documentElement.classList.remove("lenis-stopped");
