@@ -22,7 +22,7 @@ export function Cta() {
   const submitDemoBooking = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (isPostHogEnabled) {
-      posthog.capture("demo_booking_submitted", { email });
+      posthog.capture("demo_booking_submitted");
     }
     openBookingModal(email);
   };
