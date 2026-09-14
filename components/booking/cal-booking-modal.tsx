@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Cal, { getCalApi } from "@calcom/embed-react";
 import { useBookingModal } from "@/lib/booking";
 import { Pill } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
@@ -31,17 +30,28 @@ function getUtmParams(): Record<string, string> {
 export function CalBookingModal() {
   const { isOpen, prefillEmail, closeBookingModal } = useBookingModal();
   const [hasOpened, setHasOpened] = useState(false);
+  const [CalComponent, setCalComponent] =
+    useState<(typeof import("@calcom/embed-react"))["default"]>();
   const [isDark, setIsDark] = useState(false);
   const [utmParams, setUtmParams] = useState<Record<string, string>>({});
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousActiveElement = useRef<HTMLElement | null>(null);
+  const calModulePromiseRef =
+    useRef<Promise<typeof import("@calcom/embed-react")> | null>(null);
 
   // Lazy load embed on first open
   useEffect(() => {
     if (isOpen && !hasOpened) {
-      setHasOpened(true);
-      setUtmParams(getUtmParams());
+      (async () => {
+        if (!calModulePromiseRef.current) {
+          calModulePromiseRef.current = import("@calcom/embed-react");
+        }
+        const calModule = await calModulePromiseRef.current;
+        setCalComponent(() => calModule.default);
+        setHasOpened(true);
+        setUtmParams(getUtmParams());
+      })();
     }
   }, [isOpen, hasOpened]);
 
@@ -68,7 +78,11 @@ export function CalBookingModal() {
       const dark = checkDark();
       (async () => {
         try {
-          const cal = await getCalApi({ namespace: "30min" });
+          if (!calModulePromiseRef.current) {
+            calModulePromiseRef.current = import("@calcom/embed-react");
+          }
+          const calModule = await calModulePromiseRef.current;
+          const cal = await calModule.getCalApi({ namespace: "30min" });
           cal("ui", {
             theme: dark ? "dark" : "light",
             styles: {
@@ -99,7 +113,11 @@ export function CalBookingModal() {
 
     (async () => {
       try {
-        const cal = await getCalApi({ namespace: "30min" });
+        if (!calModulePromiseRef.current) {
+          calModulePromiseRef.current = import("@calcom/embed-react");
+        }
+        const calModule = await calModulePromiseRef.current;
+        const cal = await calModule.getCalApi({ namespace: "30min" });
         const dark = document.documentElement.classList.contains("dark");
 
         cal("ui", {
@@ -123,7 +141,7 @@ export function CalBookingModal() {
                   ? (event as { detail: unknown }).detail
                   : event;
               if (isPostHogEnabled) {
-                posthog.capture("demo_booking_successful", { detail });
+                posthog.capture("demo_booking_successful");
               }
               window.dispatchEvent(
                 new CustomEvent("postos:booking-successful", { detail }),
@@ -136,6 +154,48 @@ export function CalBookingModal() {
       }
     })();
   }, [hasOpened]);
+
+  // Keep focus constrained inside the dialog while open
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    const selector =
+      'a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+
+      const focusableElements = Array.from(
+        dialog.querySelectorAll<HTMLElement>(selector),
+      ).filter((el) => !el.hasAttribute("disabled") && el.tabIndex >= 0);
+
+      if (focusableElements.length === 0) {
+        e.preventDefault();
+        dialog.focus();
+        return;
+      }
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+      const activeElement = document.activeElement as HTMLElement | null;
+
+      if (e.shiftKey) {
+        if (!activeElement || activeElement === firstElement) {
+          e.preventDefault();
+          lastElement.focus();
+        }
+      } else if (activeElement === lastElement) {
+        e.preventDefault();
+        firstElement.focus();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
 
   // Manage body scroll and Lenis smoothly when open/closed
   useEffect(() => {
@@ -191,19 +251,13 @@ export function CalBookingModal() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, closeBookingModal]);
 
-  if (!hasOpened && !isOpen) {
+  if (!isOpen) {
     return null;
   }
 
   return (
     <div
-      className={cn(
-        "fixed inset-0 z-[100] transition-opacity duration-200",
-        isOpen
-          ? "pointer-events-auto opacity-100"
-          : "pointer-events-none opacity-0 select-none",
-      )}
-      aria-hidden={!isOpen}
+      className={cn("fixed inset-0 z-[100] transition-opacity duration-200")}
     >
       {/* Backdrop */}
       <div
@@ -220,6 +274,7 @@ export function CalBookingModal() {
           aria-modal="true"
           aria-labelledby="booking-modal-title"
           aria-describedby="booking-modal-desc"
+          tabIndex={-1}
           data-lenis-prevent="true"
           className={cn(
             "relative flex flex-col w-full max-w-[1020px] max-h-[94vh] sm:max-h-[90vh]",
@@ -279,8 +334,8 @@ export function CalBookingModal() {
             data-lenis-prevent="true"
             className="w-full flex-1 min-h-[520px] sm:min-h-[580px] md:min-h-[640px] overflow-y-auto overscroll-contain bg-raised"
           >
-            {hasOpened && (
-              <Cal
+            {hasOpened && CalComponent && (
+              <CalComponent
                 namespace="30min"
                 calLink="postos-boj5jc/30min"
                 style={{ width: "100%", height: "100%", overflow: "scroll" }}
