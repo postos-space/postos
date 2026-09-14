@@ -12,7 +12,7 @@ const SOCIALS = [
 ];
 
 const LINKS = [
-  { label: "Product", href: "#agent" },
+  { label: "Product", href: "#problem" },
   { label: "How it works", href: "#create" },
   { label: "Calendar", href: "#plan" },
   { label: "Publishing", href: "#ship" },
