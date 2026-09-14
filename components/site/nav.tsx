@@ -75,13 +75,14 @@ export function Nav() {
             >
               Book a demo
             </button>
-            <a
-              href="#get-started"
+            <button
+              type="button"
+              onClick={() => openBookingModal()}
               className="btn btn-primary btn-md focusable !rounded-full"
             >
               Start free
               <Icon name="arrow-right" className="h-3.5 w-3.5" />
-            </a>
+            </button>
 
             <button
               type="button"
@@ -130,14 +131,17 @@ export function Nav() {
             ))}
           </nav>
           <div className="mt-4 flex flex-col gap-2">
-            <a
-              href="#get-started"
-              onClick={() => setOpen(false)}
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                openBookingModal();
+              }}
               className="btn btn-primary btn-lg focusable w-full"
             >
               Start free
               <Icon name="arrow-right" className="h-4 w-4" />
-            </a>
+            </button>
             <button
               type="button"
               onClick={() => {

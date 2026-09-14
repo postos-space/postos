@@ -10,6 +10,7 @@ import { Dashboard, type DemoState } from "@/components/app/dashboard";
 import { CAMPAIGN } from "@/lib/campaign";
 import { useWorkflow } from "@/lib/workflow";
 import { isPostHogEnabled } from "@/components/PostHogProvider";
+import { useBookingModal } from "@/lib/booking";
 
 const PROMPT =
   "Launch our new AI feature next Monday. Create the campaign, write the content, and schedule it everywhere.";
@@ -42,6 +43,7 @@ const ORBIT = [
 ];
 
 export function Hero() {
+  const { openBookingModal } = useBookingModal();
   const { setHasCampaign } = useWorkflow();
 
   const [state, setState] = useState<DemoState>("idle");
@@ -274,8 +276,9 @@ export function Hero() {
               data-copy
               className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
             >
-              <a
-                href="#get-started"
+              <button
+                type="button"
+                onClick={() => openBookingModal()}
                 className="btn btn-primary btn-lg focusable group w-full sm:w-auto"
               >
                 Start free
@@ -283,14 +286,15 @@ export function Hero() {
                   name="arrow-right"
                   className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
                 />
-              </a>
-              <a
-                href="#demo"
+              </button>
+              <button
+                type="button"
+                onClick={() => openBookingModal()}
                 className="btn btn-outline btn-lg focusable w-full sm:w-auto"
               >
                 <Icon name="play" className="h-3.5 w-3.5" />
                 Watch 1 min demo
-              </a>
+              </button>
             </div>
 
             <div

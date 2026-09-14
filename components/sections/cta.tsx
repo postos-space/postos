@@ -119,14 +119,22 @@ export function Cta() {
             </p>
 
             <div data-reveal className="mt-8 flex flex-col gap-2.5 sm:flex-row">
-              <a href="#" className="btn btn-primary btn-lg focusable">
+              <button
+                type="button"
+                onClick={() => openBookingModal()}
+                className="btn btn-primary btn-lg focusable"
+              >
                 Start creating with PostOS
                 <Icon name="arrow-right" className="h-4 w-4" />
-              </a>
-              <a href="#demo" className="btn btn-outline btn-lg focusable">
+              </button>
+              <button
+                type="button"
+                onClick={() => openBookingModal()}
+                className="btn btn-outline btn-lg focusable"
+              >
                 <Icon name="play" className="h-3.5 w-3.5" />
                 Watch the 60-second demo
-              </a>
+              </button>
             </div>
 
             <div

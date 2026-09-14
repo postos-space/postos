@@ -196,19 +196,24 @@ export function CtaRow({
   size?: "lg" | "md";
 }) {
   const s = size === "lg" ? "btn-lg" : "btn-md";
+  const handleOpen = () => {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("postos:open-booking"));
+    }
+  };
   return (
     <div className={cn("flex flex-wrap items-center gap-2.5", className)}>
-      <a href="#get-started" className={cn("btn btn-primary focusable", s)}>
-        Start creating
-        <Icon name="arrow-right" className="h-4 w-4" />
-      </a>
       <button
         type="button"
-        onClick={() => {
-          if (typeof window !== "undefined") {
-            window.dispatchEvent(new CustomEvent("postos:open-booking"));
-          }
-        }}
+        onClick={handleOpen}
+        className={cn("btn btn-primary focusable", s)}
+      >
+        Start creating
+        <Icon name="arrow-right" className="h-4 w-4" />
+      </button>
+      <button
+        type="button"
+        onClick={handleOpen}
         className={cn("btn btn-outline focusable", s)}
       >
         Book a demo
