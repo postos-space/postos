@@ -112,7 +112,7 @@ The breakage monitor looks for visible failures in campaign generation, checklis
 ## Files modified or created
 
 - Created `posthog-self-driving-report.md`.
-- No application source files were modified; the existing PostHog initialization already preserved Session Replay and Error Tracking capture.
+- Application source files were also updated for Cal.com booking and PostHog initialization/event tracking.
 
 ## What happens next
 
