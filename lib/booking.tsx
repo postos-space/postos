@@ -23,9 +23,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   const [prefillEmail, setPrefillEmail] = useState("");
 
   const openBookingModal = useCallback((email?: string) => {
-    if (typeof email === "string") {
-      setPrefillEmail(email.trim());
-    }
+  setPrefillEmail(email?.trim() ?? "");
     setIsOpen(true);
   }, []);
 
