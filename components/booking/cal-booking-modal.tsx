@@ -48,7 +48,7 @@ export function CalBookingModal() {
   // Track analytics on open
   useEffect(() => {
     if (isOpen && isPostHogEnabled) {
-      posthog.capture("demo_modal_opened", { email: prefillEmail });
+      posthog.capture("demo_modal_opened");
     }
   }, [isOpen, prefillEmail]);
 
