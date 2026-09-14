@@ -230,20 +230,28 @@ export function Plan() {
     const stage = stageRef.current;
     if (!stage) return;
 
+    const container =
+      stage.querySelector<HTMLElement>("[data-calendar-body]") ?? stage;
     const chip = stage.querySelector<HTMLElement>('[data-chip^="9-"]');
     const target = stage.querySelector<HTMLElement>('[data-day="16"]');
-    if (!chip || !target) return;
+    if (!chip || !target || !container) return;
     demoRan.current = true;
 
+    const containerRect = container.getBoundingClientRect();
     const from = chip.getBoundingClientRect();
     const to = target.getBoundingClientRect();
+
+    const startX = from.left - containerRect.left;
+    const startY = from.top - containerRect.top;
+    const endX = to.left - containerRect.left;
+    const endY = to.top - containerRect.top;
 
     const ghost = chip.cloneNode(true) as HTMLElement;
     ghost.removeAttribute("data-week");
     Object.assign(ghost.style, {
-      position: "fixed",
-      left: `${from.left}px`,
-      top: `${from.top}px`,
+      position: "absolute",
+      left: `${startX}px`,
+      top: `${startY}px`,
       width: `${from.width}px`,
       margin: "0",
       opacity: "1",
@@ -264,7 +272,7 @@ export function Plan() {
       boxShadow: "0 0 0 3px rgb(var(--accent) / 0.25)",
     });
     ghost.appendChild(cursor);
-    document.body.appendChild(ghost);
+    container.appendChild(ghost);
 
     const id = chip.getAttribute("data-chip") ?? "";
     const tl = gsap.timeline({ delay: 0.5 });
@@ -273,8 +281,8 @@ export function Plan() {
       .to(
         ghost,
         {
-          x: to.left + 7 - from.left,
-          y: to.top + 24 - from.top,
+          x: endX + 7 - startX,
+          y: endY + 24 - startY,
           duration: 1,
           ease: "power2.inOut",
           onStart: () => setOver(16),
@@ -292,6 +300,7 @@ export function Plan() {
     return () => {
       tl.kill();
       ghost.remove();
+      gsap.set(chip, { opacity: 1 });
     };
   }, [week, touched]);
 
@@ -299,7 +308,7 @@ export function Plan() {
 
   return (
     <section ref={scope} id="plan" className="relative py-14 sm:py-16 lg:py-20">
-      <div ref={stageRef} className="flex min-h-[520px] lg:min-h-[600px] items-center">
+      <div ref={stageRef} className="relative flex min-h-[520px] lg:min-h-[600px] items-center">
         <Shell className="w-full">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-center lg:gap-10">
             {/* ---------------- copy ---------------- */}
@@ -364,7 +373,7 @@ export function Plan() {
                   </Pill>
                 }
               >
-                <div className="p-3.5 sm:p-4">
+                <div data-calendar-body className="relative p-3.5 sm:p-4">
                   <ViewHeader
                     title={CAMPAIGN.month}
                     meta={CAMPAIGN.pillars.join(" · ")}
