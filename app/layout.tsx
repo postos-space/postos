@@ -6,6 +6,9 @@ import {
   Caveat,
 } from "next/font/google";
 import "./globals.css";
+import { PostHogProvider } from "@/components/PostHogProvider";
+import { BookingProvider } from "@/lib/booking";
+import { CalBookingModal } from "@/components/booking/cal-booking-modal";
 
 const sans = Inter({
   subsets: ["latin"],
@@ -70,7 +73,14 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <PostHogProvider>
+          <BookingProvider>
+            {children}
+            <CalBookingModal />
+          </BookingProvider>
+        </PostHogProvider>
+      </body>
     </html>
   );
 }

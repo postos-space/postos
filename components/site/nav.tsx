@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Logo, Icon } from "@/components/ui/icons";
 import { Shell } from "@/components/ui/primitives";
 import { ThemeToggle } from "./theme-toggle";
+import { useBookingModal } from "@/lib/booking";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
@@ -14,6 +15,7 @@ const LINKS = [
 ];
 
 export function Nav() {
+  const { openBookingModal } = useBookingModal();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -66,12 +68,13 @@ export function Nav() {
 
           <div className="flex items-center gap-2">
             <ThemeToggle className="hidden !rounded-full sm:grid" />
-            <a
-              href="#demo"
+            <button
+              type="button"
+              onClick={() => openBookingModal()}
               className="btn btn-outline btn-md focusable hidden !rounded-full sm:inline-flex"
             >
               Book a demo
-            </a>
+            </button>
             <a
               href="#get-started"
               className="btn btn-primary btn-md focusable !rounded-full"
@@ -135,13 +138,16 @@ export function Nav() {
               Start free
               <Icon name="arrow-right" className="h-4 w-4" />
             </a>
-            <a
-              href="#demo"
-              onClick={() => setOpen(false)}
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                openBookingModal();
+              }}
               className="btn btn-outline btn-lg focusable w-full"
             >
               Book a demo
-            </a>
+            </button>
             <div className="mt-1 flex items-center justify-between">
               <span className="text-[13px] text-ink-3">Appearance</span>
               <ThemeToggle />

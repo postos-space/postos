@@ -202,9 +202,17 @@ export function CtaRow({
         Start creating
         <Icon name="arrow-right" className="h-4 w-4" />
       </a>
-      <a href="#demo" className={cn("btn btn-outline focusable", s)}>
+      <button
+        type="button"
+        onClick={() => {
+          if (typeof window !== "undefined") {
+            window.dispatchEvent(new CustomEvent("postos:open-booking"));
+          }
+        }}
+        className={cn("btn btn-outline focusable", s)}
+      >
         Book a demo
-      </a>
+      </button>
     </div>
   );
 }
