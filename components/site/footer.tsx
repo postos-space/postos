@@ -82,10 +82,7 @@ export function Footer() {
         <div className="mt-10 flex flex-col gap-3 border-t border-line/[0.07] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3 text-[12.5px] text-ink-3">
             <span>© {new Date().getFullYear()} PostOS. All rights reserved.</span>
-            <span className="inline-flex items-center gap-1.5 text-ink-3/80">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              All systems normal
-            </span>
+            <span className="text-ink-3/80">Status page coming soon</span>
           </div>
           <div className="flex items-center gap-5 text-[12.5px] text-ink-3">
             {["Privacy", "Terms", "Security"].map((l) => (
