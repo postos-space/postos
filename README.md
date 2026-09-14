@@ -119,3 +119,25 @@ Run build → start → scripts as **one** shell command. A `next dev` anywhere
 (an editor task, another terminal) rewrites `.next` in place and deletes
 `BUILD_ID`, after which `next start` reports "no production build" and every
 404 500s. `ls .next/BUILD_ID` is the quick sanity check.
+
+## Automatic PR AI review
+
+The repository includes `/home/runner/work/postos/postos/.github/workflows/ai-code-review.yml`, which runs on
+`pull_request` `opened`, `synchronize`, and `reopened` events.
+
+- It skips draft pull requests.
+- It uses least-privilege permissions (`contents: read`, `pull-requests: write`,
+  `checks: write`).
+- It ignores generated artifacts (`.next/**`, `**/*.tsbuildinfo`) and excludes
+  non-code paths from review.
+
+### Required secret
+
+Set `OPENAI_API_KEY` in repository secrets before enabling branch protection for
+this check, or the workflow will fail by design.
+
+### Branch protection
+
+In GitHub repository settings, add a branch protection rule for your target
+branch (for example `main`) and require the `AI PR Code Review` status check to
+pass before merge.
