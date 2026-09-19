@@ -1,7 +1,7 @@
 "use client";
 
 import { Shell } from "@/components/ui/primitives";
-import { Logo, PlatformGlyph, PLATFORM_ORDER, Icon } from "@/components/ui/icons";
+import { PostOSLogo, PlatformGlyph, PLATFORM_ORDER, Icon } from "@/components/ui/icons";
 import { useBookingModal } from "@/lib/booking";
 
 const SOCIALS = [
@@ -28,11 +28,8 @@ export function Footer() {
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           {/* Brand & Tagline */}
           <div>
-            <div className="flex items-center gap-2">
-              <Logo className="h-[26px] w-[26px]" />
-              <span className="text-[18px] font-semibold tracking-tight">
-                PostOS
-              </span>
+            <div className="flex items-center">
+              <PostOSLogo className="h-[28px] w-auto" />
             </div>
             <p className="mt-2 max-w-[22rem] text-[13.5px] leading-relaxed text-ink-2">
               The AI social media operating system. One idea in, a whole month of

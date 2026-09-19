@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Logo, Icon } from "@/components/ui/icons";
+import { PostOSLogo, Icon } from "@/components/ui/icons";
 import { Shell } from "@/components/ui/primitives";
 import { ThemeToggle } from "./theme-toggle";
 import { useBookingModal } from "@/lib/booking";
@@ -47,11 +47,12 @@ export function Nav() {
               : "shadow-[2px_2px_0_0_rgb(var(--edge)/var(--edge-a))]",
           )}
         >
-          <a href="#top" className="focusable flex shrink-0 items-center gap-2">
-            <Logo className="h-[26px] w-[26px]" />
-            <span className="text-[17px] font-extrabold tracking-tight">
-              PostOS
-            </span>
+          <a
+            href="#top"
+            className="focusable flex shrink-0 items-center"
+            aria-label="PostOS Home"
+          >
+            <PostOSLogo className="h-[26px] w-auto" />
           </a>
 
           <nav className="hidden items-center gap-1 lg:flex">

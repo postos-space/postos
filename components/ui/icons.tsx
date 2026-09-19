@@ -168,32 +168,63 @@ export function PlatformChip({
 }
 
 /**
- * The PostOS mark: a gradient spark with an orbiting dot — one idea throwing
- * off many. `flat` gives a single-colour version for tight/inverted places.
+ * The PostOS short logo / mark: ribbon 'p' gradient icon.
+ * Used wherever a compact icon mark is needed (dashboard, status badges, app tiles).
  */
 export function Logo({
   className = "h-7 w-7",
   flat = false,
+  variant = "short",
+  alt = "PostOS logo",
 }: {
   className?: string;
   flat?: boolean;
+  variant?: "short" | "full";
+  alt?: string;
+}) {
+  if (variant === "full") {
+    return <PostOSLogo className={className} alt={alt} />;
+  }
+
+  return (
+    <img
+      src="/short-logo.png"
+      alt={alt}
+      className={cn("inline-block shrink-0 object-contain select-none pointer-events-none", className)}
+      loading="eager"
+      decoding="async"
+    />
+  );
+}
+
+/**
+ * The full PostOS logo: ribbon 'p' mark + 'ostos' wordmark.
+ * Adapts dynamically to light and dark modes with transparent background.
+ */
+export function PostOSLogo({
+  className = "h-7 w-auto",
+  alt = "PostOS",
+}: {
+  className?: string;
+  alt?: string;
 }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      {!flat && (
-        <defs>
-          <linearGradient id="postos-mark" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#4C7DF6" />
-            <stop offset="52%" stopColor="#6B4BF5" />
-            <stop offset="100%" stopColor="#E85CB0" />
-          </linearGradient>
-        </defs>
-      )}
-      <g fill={flat ? "currentColor" : "url(#postos-mark)"}>
-        <path d="M16 1.6c.5 4.9 2.3 8.2 5.6 10.1 1.9 1.1 4.3 1.8 7.2 2.1v4.4c-2.9.3-5.3 1-7.2 2.1-3.3 1.9-5.1 5.2-5.6 10.1h-.02c-.5-4.9-2.3-8.2-5.6-10.1-1.9-1.1-4.3-1.8-7.2-2.1v-4.4c2.9-.3 5.3-1 7.2-2.1C13.68 9.8 15.48 6.5 15.98 1.6Z" />
-        <circle cx="26.6" cy="5.6" r="2.6" opacity=".9" />
-      </g>
-    </svg>
+    <span className={cn("inline-flex items-center shrink-0 select-none", className)}>
+      <img
+        src="/postos-logo.png"
+        alt={alt}
+        className="h-full w-auto object-contain pointer-events-none dark:hidden"
+        loading="eager"
+        decoding="async"
+      />
+      <img
+        src="/postos-logo-dark.png"
+        alt={alt}
+        className="hidden h-full w-auto object-contain pointer-events-none dark:block"
+        loading="eager"
+        decoding="async"
+      />
+    </span>
   );
 }
 
@@ -206,7 +237,7 @@ export function LogoTile({ className = "h-7 w-7" }: { className?: string }) {
         className,
       )}
     >
-      <Logo className="h-[62%] w-[62%]" />
+      <Logo className="h-[68%] w-[68%]" />
     </span>
   );
 }
