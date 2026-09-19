@@ -1,3 +1,5 @@
+import type { ReactElement } from "react";
+
 import { cn } from "@/lib/utils";
 
 export type PlatformKey =
@@ -32,7 +34,7 @@ export const PLATFORM_ORDER: PlatformKey[] = [
   "threads",
 ];
 
-const GLYPHS: Record<PlatformKey, JSX.Element> = {
+const GLYPHS: Record<PlatformKey, ReactElement> = {
   instagram: (
     <>
       <rect
@@ -247,7 +249,7 @@ export function Icon({
     | "trend";
   className?: string;
 }) {
-  const paths: Record<string, JSX.Element> = {
+  const paths: Record<string, ReactElement> = {
     check: <path d="M20 6.5 9.4 17.5 4 12.2" strokeWidth={2.2} />,
     clock: (
       <>
