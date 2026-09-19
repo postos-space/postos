@@ -60,7 +60,9 @@ export function Hero() {
   }, []);
 
   /** Types the prompt, then walks the dashboard through the workflow. */
-  const runRef = useRef<(t: string, o?: { instant?: boolean }) => void>();
+  const runRef = useRef<((t: string, o?: { instant?: boolean }) => void) | undefined>(
+    undefined,
+  );
   const run = useCallback(
     (text: string, { instant = false } = {}) => {
       clearTimers();
