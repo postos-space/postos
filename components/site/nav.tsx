@@ -8,10 +8,10 @@ import { useBookingModal } from "@/lib/booking";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
-  { label: "Product", href: "#agent" },
-  { label: "How it works", href: "#create" },
-  { label: "Analytics", href: "#learn" },
-  { label: "Pricing", href: "#get-started" },
+  { label: "Product", href: "/#agent" },
+  { label: "How it works", href: "/#create" },
+  { label: "Analytics", href: "/#learn" },
+  { label: "Pricing", href: "/#get-started" },
 ];
 
 export function Nav() {
@@ -48,7 +48,7 @@ export function Nav() {
           )}
         >
           <a
-            href="#top"
+            href="/#top"
             className="focusable flex shrink-0 items-center"
             aria-label="PostOS Home"
           >

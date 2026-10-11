@@ -12,11 +12,11 @@ const SOCIALS = [
 ];
 
 const LINKS = [
-  { label: "Product", href: "#problem" },
-  { label: "How it works", href: "#create" },
-  { label: "Calendar", href: "#plan" },
-  { label: "Publishing", href: "#ship" },
-  { label: "Analytics", href: "#learn" },
+  { label: "Product", href: "/#problem" },
+  { label: "How it works", href: "/#create" },
+  { label: "Calendar", href: "/#plan" },
+  { label: "Publishing", href: "/#ship" },
+  { label: "Analytics", href: "/#learn" },
 ];
 
 export function Footer() {
@@ -82,13 +82,17 @@ export function Footer() {
             <span className="text-ink-3/80">Status page coming soon</span>
           </div>
           <div className="flex items-center gap-5 text-[12.5px] text-ink-3">
-            {["Privacy", "Terms", "Security"].map((l) => (
+            {[
+              { label: "Privacy", href: "/privacy" },
+              { label: "Terms", href: "/#top" },
+              { label: "Security", href: "/#top" },
+            ].map((l) => (
               <a
-                key={l}
-                href="#top"
+                key={l.label}
+                href={l.href}
                 className="focusable transition-colors hover:text-ink"
               >
-                {l}
+                {l.label}
               </a>
             ))}
           </div>
